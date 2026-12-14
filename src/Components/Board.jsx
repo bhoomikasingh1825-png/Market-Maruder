@@ -1,3 +1,5 @@
+ import "./Board.css";
+ 
  export const spaces = [
   "Mine",
   "Market",
@@ -24,19 +26,24 @@ function Board({players}){
      p-8 "
 
       style={{ width: '900px', height: '500px'}} >
-      { spaces.map ((space, index) => {
+      { spaces.map ((space, index) =>  {
       
         const angle = ( index / spaces.length)*2* Math.PI
 
-        const x = xRadius* Math.cos(angle)
+        const x = xRadius* Math.cos(angle);
 
-       const y = yRadius* Math.sin(angle) 
+       const y = yRadius* Math.sin(angle) ;
+       // Find players standing on this space
+        const playersHere = players.filter(
+          (player) => player.position === index
+        );
+
 
       return(
         <div
         key={index}
         className="absolute w-20 h-20 text-amber-50 bg-slate-900 border border-cyan-500
-        p-8 shadow-2xl rounded-xl flex items-center justify-center font-bold  "
+        p-2 shadow-2xl rounded-xl flex flex-col items-center justify-center font-bold  "
         style={{
           left :`calc(50% + ${x}px)`,
           top :`calc(50% + ${y}px)`,
@@ -44,15 +51,26 @@ function Board({players}){
           
         }}
         >
-          {space}
+           <h3>{space}</h3>
+           {/* Show players on this space */}
+            <div className="player-tokens">
+              {playersHere.map((player) => (
+                <div
+                  key={player.id}
+                  className={`player-token player-${player.id}`}
+                  title={player.name}
+                >
+                    {player.name}
         </div> 
-      );
+    ))}
+     </div>
+          </div>
+        );
       
     })
       }
     </div>
-
-  );
+);
 
 }
 export default Board

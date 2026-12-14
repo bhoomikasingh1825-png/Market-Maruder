@@ -4,8 +4,8 @@ import PlayerInfo from "./Components/PlayerInfo"
 import ActionPanel from "./Components/ActionPanel"
 import Valuetraker from "./Components/Valuetracker"
 import Dice from "./Components/Dice";
-import { refineryRates } from "./game/refinery";
-
+import { convertOre} from "./game/refinery";
+ import { tradeGoldForCredits } from "./game/trading";
 function App() {
   const [numberOfPlayers, setNumberOfPlayers] = useState(2);
 
@@ -31,7 +31,7 @@ function App() {
     ore: 0,
   },
 ]);
-  // tell about whose turn 
+  // tell about whose turn
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
 
   // who is currently playing
@@ -59,14 +59,12 @@ function App() {
 
   setDice(diceValue);
   setPlayers((prevPlayers) => {
-    const updatedPlayers = [...prevPlayers];
+    const updatedPlayers = prevPlayers.map((player, index) => {
 
-    const player = updatedPlayers[currentPlayerIndex];
+    if (index === currentPlayerIndex) {
 
     const newPosition =
       (player.position + diceValue) % 12;
-
-    player.position = newPosition;
 
     const landedSpace = spaces[newPosition];
 
@@ -76,16 +74,27 @@ function App() {
     //validate the board space 
     if (landedSpace === undefined){
       console.error (" NO Board Space Found at :", newPosition);
-      return;
+      return player;
     }
 
     if (landedSpace === "Mine") {
-      player.ore += 2;
-    }
+      return {
+          ...player,
+          position: newPosition,
+          ore: player.ore + 2
+    };
+  }
     console.log ("to:",newPosition);
     console.log ("Space:",landedSpace);
 
+return {
+        ...player,
+        position: newPosition
+      };
+    }
 
+    return player;
+  });
     return updatedPlayers;
    });
  console.log ("Movement Calculation Completed");
@@ -101,39 +110,57 @@ function App() {
 
 };
 //refine logic
-const convertOre = (type) => {
+const handleConvert = (type) => {
+  const rate = refineryRates[type];
 
-    if (!canRefine) return;
+  if (!rate) return;
 
-    const rate = refineryRates[type];
+  setPlayers((prevPlayers) => {
+    return prevPlayers.map((player, index) => {
 
-    if (!rate) return;
-
-    setPlayers((prevPlayers) => {
-
-      const updatedPlayers = [...prevPlayers];
-
-      const player = updatedPlayers[currentPlayerIndex];
-
-      if (player.ore < rate.oreCost) {
-        return prevPlayers;
-        // if ore is less than cost then it will not convert 
+      if (index !== currentPlayerIndex) {
+        return player;
       }
 
-      player.ore -= rate.oreCost;
-      // if we borrow then cut the cost
+      const currentSpace = spaces[player.position];
 
-      player[type] += rate.reward;
+      const canRefine =
+        currentSpace === "Refinery" &&
+        player.ore >= rate.oreCost;
 
-      return updatedPlayers;
+      if (!canRefine) {
+        return player;
+      }
+
+      return convertOre(player, type);
     });
-  };
+  });
+};
+  // Trade logic
+const handleTrade = () => {
+
+  setPlayers((prevPlayers) => {
+
+    return prevPlayers.map((player, index) => {
+
+      if (index === currentPlayerIndex) {
+        return tradeGoldForCredits(player);
+      }
+
+      return player;
+
+    });
+
+  });
+
+};
 // one player's turn is end
 const endTurn = () => {
   setCurrentPlayerIndex(
     (prevIndex) => (prevIndex + 1) % players.length
   );
 };
+  
   
   return (
     <>
@@ -146,6 +173,11 @@ const endTurn = () => {
       <Dice dice={dice} handleRoll={rollDice} />
       <ActionPanel 
        endTurn={endTurn}
+       onTrade= {handleTrade}
+        players={players}
+        setPlayers={setPlayers}
+        currentPlayerIndex={currentPlayerIndex}
+        onConvert={handleConvert}
       />
       {players.map((player) => (
        <PlayerInfo
@@ -159,6 +191,4 @@ const endTurn = () => {
   </>
   );
 }
-
-
 export default App;

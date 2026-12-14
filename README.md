@@ -60,7 +60,6 @@ Players can collect Ore and use the refinery system to convert it into other res
 
 ## 📂 Project Structure
 
-```text
 src/
 │
 ├── Components/
@@ -92,3 +91,75 @@ Through this project, I have been developing practical experience with:
 - Debugging with browser DevTools
 - Organizing reusable JavaScript modules
 - Git and GitHub workflow
+
+---
+## 📈 Development Progress
+
+### ✅ Completed
+
+- [x] Initial game board UI
+- [x] React component structure
+- [x] Player state management
+- [x] Dice-based movement
+- [x] Player position tracking
+- [x] Multiplayer turn logic
+- [x] Action Panel
+- [x] Ore collection
+- [x] Refinery conversion logic
+- [x] End Turn functionality
+
+### 🚧 In Progress
+
+- [ ] Buying and selling system
+- [ ] Additional game mechanics
+- [ ] UI/UX improvements
+
+### 🔮 Planned
+
+- [ ] Backend/API integration
+- [ ] Persistent game data
+- [ ] Database integration
+- [ ] Authentication
+- [ ] Deployment
+
+---
+## 🚀 Future Plans
+
+The long-term goal is to evolve Market Marauder from a frontend game prototype into a more complete application.
+
+Planned improvements include:
+
+- Backend/API integration
+- Persistent game data
+- Database integration
+- Additional game mechanics
+- Improved multiplayer functionality
+- Authentication
+- Deployment
+
+--- 
+
+## ▶️ How to Run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/bhoomikasingh1825-png/Market-Maruder.git
+
+### 2. Navigate to project
+cd Market-Maruder
+
+### 3. Install dependencies
+npm install
+
+### 4. Start the development server
+npm run dev 
+```
+
+## 👩‍💻 Developer
+
+**Bhoomika Singh**
+
+Market Marauder is a hands-on learning and portfolio project that I am building from scratch.
+
+The project is being developed incrementally, with each feature implemented to understand the underlying concepts rather than simply following a tutorial.

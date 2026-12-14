@@ -14,3 +14,20 @@ export const refineryRates = {
     reward: 2,
   },
 };
+export function convertOre(player, type) {
+  const rate = refineryRates[type];
+
+  if (!rate) {
+    return player;
+  }
+
+  if (player.ore < rate.oreCost) {
+    return player;
+  }
+
+  return {
+    ...player,
+    ore: player.ore - rate.oreCost,
+    [type]: player[type] + rate.reward,
+  };
+}

@@ -1,0 +1,30 @@
+.player-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.player-token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 0 8px #0008;
+}
+
+.player-1 {
+  background-color: #22c55e;
+}
+
+.player-2 {
+  background-color: #ef4444;
+}

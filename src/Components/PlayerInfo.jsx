@@ -28,8 +28,12 @@ p-4 shadow-lg">
 💳 Credits: {player.credits}
 </p>
 
-<p className="text-green-400">
+
+ <p className="text-green-400">
 🌱 Seeds: {player.seeds}
+</p>
+<p className="text-brown-400">
+  ore: {player.seeds}
 </p>
 </div>
 </div>
